@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyong Pagkukumpara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #e57373;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #ffebee;
+            cursor: pointer;
+        }
+
+        .clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .image-container {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .text-content {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { 
+                filter: hue-rotate(0deg) saturate(1); 
+                box-shadow: 0 0 5px rgba(255,87,34,0.5);
+            }
+            to { 
+                filter: hue-rotate(360deg) saturate(1.5); 
+                box-shadow: 0 0 20px rgba(255,87,34,0.8);
+            }
+        }
+
+        .voice-button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .voice-button:hover {
+            background-color: #388e3c;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Uri ng Relasyon: Isang Pagkukumpara</h1>
+        
+        <table id="relationshipTable">
+            <thead>
+                <tr>
+                    <th>Tipo ng Relasyon</th>
+                    <th>Mga Dahilan para sa Pagbabago</th>
+                    <th>Mga Pakinabang</th>
+                    <th>Mga Hamon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="monogamy">
+                    <td><strong>Monogamiya</strong></td>
+                    <td>Kulang ng kalayaan, limitadong pag-unawa, paulit-ulit na mga tanong tulad ng "Mahal mo ba ako?".</td>
+                    <td>Pareho ang pagmamahal, tiyak na komitment.</td>
+                    <td>Maraming trust issues, paulit-ulit na mga away dahil sa paghihirap sa komunikasyon.</td>
+                </tr>
+                
+                <tr data-type="bigamy">
+                    <td><strong>Bigamiya</strong></td>
+                    <td>Hindi tapat na komitment, pagtataksil, walang tiwala sa isa't isa.</td>
+                    <td>Walang tiyak na pakikitungo, madaling lumipat sa iba.</td>
+                    <td>Laging may third party, paulit-ulit na mga paghihiwalay at pagbabalik.</td>
+                </tr>
+                
+                <tr data-type="open">
+                    <td><strong>Bukas na Relasyon</strong></td>
+                    <td>Gusto ng kalayaan, pagpapalawak ng pag-uugnayan, pag-iisa sa mga desisyon.</td>
+                    <td>Mas malawak na pag-uugnayan, mas mainit na pakikipag-ugnayan, mas malaking suporta network.</td>
+                    <td>Mga pag-aalinlangan, paghihiwalay sa tradisyonal na konsepto ng pagmamahal.</td>
+                </tr>
+                
+                <tr data-type="polygamy">
+                    <td><strong>Poliyamiya</strong></td>
+                    <td>Gusto ng maraming partner, pagpapalawak ng pamilya, pagiging responsable sa maraming tao.</td>
+                    <td>Maraming suporta, mas malawak na pag-uugnayan, mas malaking pamilya.</td>
+                    <td>Mga hamon sa pagtutustos, pagkakaroon ng pare-parehong oras sa bawat partner.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p>"Ang tunay na pagmamahal ay hindi nakakulong, kundi nagbibigay kalayaan." - Hindi alam kung sino</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('#relationshipTable tbody tr');
+            
+            rows.forEach(row => {
+                row.addEventListener('click', function() {
+                    // Hide all other rows' contents
+                    rows.forEach(r => {
+                        if (r !== row) {
+                            const imgContainer = r.querySelector('.image-container');
+                            const textContent = r.querySelector('.text-content');
+                            
+                            if (imgContainer) imgContainer.style.display = 'none';
+                            if (textContent) textContent.style.display = 'none';
+                        }
+                    });
+                    
+                    // Toggle current row's content
+                    const type = row.getAttribute('data-type');
+                    toggleRowContent(row, type);
+                });
+            });
+
+            function toggleRowContent(row, type) {
+                let imgContainer = row.querySelector('.image-container');
+                let textContent = row.querySelector('.text-content');
+                
+                // Create image container if it doesn't exist
+                if (!imgContainer) {
+                    imgContainer = document.createElement('div');
+                    imgContainer.className = 'image-container';
+                    row.appendChild(imgContainer);
+                    
+                    const img = document.createElement('img');
+                    img.src = `https://picsum.photos/seed/${type}/400/300.jpg`;
+                    img.alt = `${type} relasyon`;
+                    imgContainer.appendChild(img);
+                }
+                
+                // Create text content if it doesn't exist
+                if (!textContent) {
+                    textContent = document.createElement('div');
+                    textContent.className = 'text-content';
+                    row.appendChild(textContent);
+                    
+                    const contentText = getRelationshipContent(type);
+                    textContent.innerHTML = `
+                        <p>${contentText}</p>
+                        <button class="voice-button">Iboses ang Teksto</button>
+                    `;
+                    
+                    // Add voice button functionality
+                    const voiceBtn = textContent.querySelector('.voice-button');
+                    voiceBtn.addEventListener('click', () => speakText(contentText));
+                }
+                
+                // Toggle visibility with effects
+                if (imgContainer.style.display === 'block') {
+                    imgContainer.style.display = 'none';
+                    textContent.style.display = 'none';
+                } else {
+                    imgContainer.style.display = 'block';
+                    textContent.style.display = 'block';
+                    
+                    // Add glow effect
+                    setTimeout(() => {
+                        imgContainer.classList.add('glow-effect');
+                        textContent.classList.add('glow-effect');
+                        
+                        // Remove glow after 2 seconds
+                        setTimeout(() => {
+                            imgContainer.classList.remove('glow-effect');
+                            textContent.classList.remove('glow-effect');
+                        }, 2000);
+                    }, 100);
+                }
+            }
+
+            function getRelationshipContent(type) {
+                const contents = {
+                    monogamy: "Sa monogamiya, laging may mga pag-aalinlangan. Paulit-ulit na mga tanong tulad ng 'Mahal mo ba ako?' ay nagdudulot ng stress. Hindi na nakakatuwa ang limitadong kalayaan.",
+                    bigamy: "Sa bigamiya, laging may pagtataksil. Walang tiwala sa isa't isa, at laging may third party. Mas masakit pa kaysa sa monogamiya.",
+                    open: "Sa bukas na relasyon, mas malawak ang pag-uugnayan. Mas mainit ang pakikipag-ugnayan, at mas malaki ang suporta network. Pero kailangan din ng tiwala at malinaw na komunikasyon.",
+                    polygamy: "Sa poliyamiya, may maraming partner na pinag-aaralan. Mas malaki ang pamilya, at mas malawak ang suporta. Pero kailangan din ng tiyaga at pagtutustos sa bawat isa."
+                };
+                
+                return contents[type] || "Wala pang impormasyon para sa uri ng relasyong ito.";
+            }
+
+            function speakText(text) {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'tl-PH'; // Tagalog language
+                    utterance.rate = 0.9; // Slightly slower for better understanding
+                    speechSynthesis.speak(utterance);
+                } else {
+                    alert("Ang iyong browser ay hindi sumusuporta sa pagboses ng teksto.");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
